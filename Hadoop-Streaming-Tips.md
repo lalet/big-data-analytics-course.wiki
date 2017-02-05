@@ -36,22 +36,34 @@ System wide:
 
     #Normal job with no combiner
     run_mapreduce() {
-        hadoop jar <streaming jar file path> -mapper $1 -reducer $2 -file $1 -file $2 -input $3 -output $4
+        hadoop jar <add your streaming jar file path here> -mapper $1 -reducer $2 -file $1 -file $2 -input $3 -output $4
     }
 
     #Job with combiner which can act as the reducer also:
     run_mapreduce_with_combiner() {
-        hadoop jar <streaming jar file path> -mapper $1 -reducer $2 -combiner $2 -file $1 -file $2 -input $3 -output $4
+        hadoop jar <add your streaming jar file path here> -mapper $1 -reducer $2 -combiner $2 -file $1 -file $2 -input $3 -output $4
     }
 
     #Job with a combiner file written separately:
     run_mapreduce_with_combiner2() {
-        hadoop jar <streaming jar file path> -mapper $1 -combiner $2 -reducer $3 -file $1 -file $2 -file $3 -input $4 -output $5
+        hadoop jar <streaming jar file path here> -mapper $1 -combiner $2 -reducer $3 -file $1 -file $2 -file $3 -input $4 -output $5
     }
 
     alias hs=run_mapreduce
     alias hsc=run_mapreduce_with_combiner
     alias hsc2=run_mapreduce_with_combiner2
+
+Sample:
+
+    run_mapreduce(){ 
+    hadoop jar /usr/local/Cellar/hadoop/2.7.3/libexec/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar 
+    -mapper $1 
+    -reducer $2 
+    -file $1 
+    -file $2 
+    -input $3 
+    -output $4
+    }
 
 3.After adding the above lines to the .bashrc profile, save it.
 
