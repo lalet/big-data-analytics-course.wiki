@@ -85,4 +85,12 @@ or
     #Job command with a separate combiner file
     hsc2 mapper.py combiner.py reducer.py myinput joboutput
 
-    
+---    
+## Running the tests locally
+Assuming the mapper and reducer is written in python, the syntax is,
+
+     cat <test data path> | python <mapper name> | sort | python <reducer name>
+
+Example:
+ 
+     cat test_posts.csv | python mapper.py | sort | python reducer.py
