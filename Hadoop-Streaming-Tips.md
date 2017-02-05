@@ -1,6 +1,6 @@
 Welcome to the big-data-analytics-course wiki!
 
-The normal command syntax to submit a Hadoop Job is long.It is time consuming to set up the parameters before each run.
+The normal command syntax to submit a streaming Hadoop Job is long.It is time consuming to set up the parameters before each run.
 
 ##### Listed below are some tips which you can use in order to speed up the MapReduce Job Submission if you are using streaming jar. i.e , if you are trying to run the map reduce job using mappers and reducers written in any language other than Java.
 ---
@@ -13,7 +13,7 @@ hadoop jar <a path to a jar> -mapper <mapper> -reducer <reducer> -file <mapper c
 
 [Hadoop Streaming](https://hadoop.apache.org/docs/r1.2.1/streaming.html)
 ---
-If you are using linux os or a mac os, you can follow the below instructions to speed up the process of job submission.
+If you are using **_linux os or a mac os_**, you can follow the below instructions to speed up the process of job submission.
 
 1.Open your .bashrc file in edit mode.
 
